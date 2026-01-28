@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TO-DO LIST</title>
+</head>
+<body>
+    <h1>TO-DO LIST</h1>
+    <button id="button_add">+</button>
+    <div id="texty"></div>
+    <script>
+        let presser = document.getElementById("button_add")
+        let numbeeArray = []
+        let numbee = -1
+
+        presser.addEventListener("click", () => {
+            numbee += 1
+            document.getElementById('texty').innerHTML += `<textarea id="name${numbee}"></textarea><input type='checkbox'><br>`
+            numbeeArray.push(document.getElementById(`name${numbee}`))
+            let i = -1
+            for (let numb of numbeeArray){
+                i += 1
+                numb.addEventListener("keydown", (key) => {
+                    if (key.key === 'Enter'){
+                        event.preventDefault()
+                        let inputed_text = numb.value
+                        let numb2 = document.createElement('strong')
+                        numb2.textContent = inputed_text
+                        numb.replaceWith(numb2)
+                        document.getElementById(`name${numbee}`).textContent = "Nový text";
+                        numbeeArray[i] = undefined
+                    }
+            });
+        }
+        });
+    </script>
+</body>
+</html>
